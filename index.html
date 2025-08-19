@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WageHours — Price per Minimum Wage</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .topbar { display:flex; justify-content:flex-end; margin-bottom:.5rem; }
+    .lang { border: 2px solid #d1d5db; border-radius: 8px; padding: .4rem .6rem; background: rgba(255,255,255,.7); }
+  </style>
+</head>
+<body class="app app--bg app--bg--brazil">
+  <main class="app__card">
+    <div class="topbar">
+      <label for="lang" class="visually-hidden">Language</label>
+      <select id="lang" class="lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="pt">Português</option>
+      </select>
+    </div>
+
+    <h1 class="app__title" data-i18n="title">Price per Minimum Wage Hour</h1>
+    <p class="app__subtitle" data-i18n="subtitle">🇧🇷 🇺🇸 🇨🇦 Convert price → hours of minimum wage</p>
+
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label class="field__label" for="price" data-i18n="label.price">Product price</label>
+        <input class="field__input" id="price" type="number" min="0" step="0.01" placeholder="e.g. 199.90" required />
+        <small class="field__error" id="price-error"></small>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="currency" data-i18n="label.currency">Currency</label>
+        <select class="field__input" id="currency" required>
+          <option value="" disabled selected data-i18n="option.select">Select…</option>
+          <option value="BRL" data-i18n="option.brl">BRL — Brazilian Real 🇧🇷</option>
+          <option value="USD" data-i18n="option.usd">USD — US Dollar 🇺🇸</option>
+          <option value="CAD" data-i18n="option.cad">CAD — Canadian Dollar 🇨🇦</option>
+        </select>
+        <small class="field__error" id="currency-error"></small>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="country" data-i18n="label.country">Country</label>
+        <select class="field__input" id="country">
+          <option value="Brazil" selected data-i18n="country.brazil">Brazil 🇧🇷</option>
+          <option value="USA" data-i18n="country.usa">USA 🇺🇸</option>
+          <option value="Canada" data-i18n="country.canada">Canada 🇨🇦</option>
+        </select>
+      </div>
+
+      <div class="field field--hidden" id="region-wrap">
+        <label class="field__label" for="region" data-i18n="label.region">Region/State</label>
+        <select class="field__input" id="region"></select>
+      </div>
+
+      <button type="submit" class="btn btn--primary" id="calculate" data-i18n="btn.calculate">Calculate</button>
+    </form>
+
+    <section class="result" aria-live="polite">
+      <p class="result__text" id="result-text"></p>
+      <p class="result__note" id="rate-note"></p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
